@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Georgia',serif;}
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(120deg,#0f2027,#203a43,#2c5364);
+}
+.bg-blur{
+  position:fixed;
+  inset:0;
+  filter:blur(18px);
+  opacity:.7;
+  z-index:-1;
+}
+.page{
+  position:absolute;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+.page.active{display:flex;}
+.card{
+  background:white;
+  border-radius:22px;
+  padding:20px;
+  width:88%;
+  max-width:360px;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+  animation:flip .6s ease;
+}
+@keyframes flip{
+  from{transform:rotateY(90deg);opacity:0;}
+  to{transform:rotateY(0);opacity:1;}
+}
+.card img{
+  width:100%;
+  border-radius:18px;
+  margin-bottom:12px;
+}
+h2{margin:10px 0;font-size:22px;}
+.options{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:12px;
+  position:relative;
+  flex-wrap:wrap;
+}
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  background:#ff5c8a;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:.3s;
+}
+button.good{background:#ff3366;}
+button.big{transform:scale(1.15);}
+button.run{
+  position:absolute;
+  transform:scale(.75);
+}
+.micro{margin-top:10px;font-size:14px;opacity:.7;}
+.back{
+  position:absolute;
+  top:20px;
+  left:20px;
+  background:white;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  cursor:pointer;
+  display:none;
+}
+.text-scroll{
+  max-height:65vh;
+  overflow:auto;
+  text-align:left;
+  font-size:15px;
+  line-height:1.6;
+}
+.center-btn{margin-top:15px;text-align:center;}
+
+/* ===== FIXED MODAL (PAGE 6) ===== */
+#modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+}
+#modal .card{
+  max-height:85vh;
+  display:flex;
+  flex-direction:column;
+}
+#modal img{
+  max-height:30vh;
+  object-fit:cover;
+}
+#modal .text-scroll{
+  max-height:45vh;
+  overflow-y:auto;
+  padding-right:6px;
+}
+/* =============================== */
+</style>
+</head>
+
+<body>
+
+<div class="bg-blur"></div>
+<div class="back" onclick="prevPage()">←</div>
+
+<!-- PAGE 1 -->
+<div class="page active">
+  <div class="card">
+    <img src="https://i.postimg.cc/prm4n7RT/A227B6A7-E6C2-48F0-80D7-7E059174506C.gif">
+    <h2>Hi Khushi ❤️</h2>
+    <div class="options">
+      <button class="good" onclick="nextPage()">Start</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="card">
+    <img id="p2img" src="https://i.postimg.cc/ZnF9hfvN/13D88A02-325E-4D7D-82E3-5D50EBA49158.gif">
+    <h2>Do you trust me?</h2>
+    <div class="options">
+      <button class="good" id="p2yes" onclick="nextPage()">Yes, I do</button>
+      <button id="p2no" onclick="runAway(this,'p2img','https://i.postimg.cc/pVgkVyhx/F0DABE5E-953B-4929-A089-6573137C0324.gif','p2yes')">Maybe</button>
+    </div>
+    <div class="micro">come on 🥺</div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="card">
+    <img id="p3img" src="https://i.postimg.cc/43J9NRQf/13C8894B-5A39-45A3-9414-31A0FB7A6B47.gif">
+    <h2>Do you love me?</h2>
+    <div class="options">
+      <button class="good" id="p3yes" onclick="nextPage()">Yes, I love you</button>
+      <button id="p3no" onclick="runAway(this,'p3img','https://i.postimg.cc/m2jcX5sF/699E6434-A1E7-422A-A923-D0F55C8ADBEA.gif','p3yes')">Are you sure?</button>
+    </div>
+    <div class="micro">don’t overthink 🥹</div>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="card">
+    <img id="p4img" src="https://i.postimg.cc/KYrCBBTJ/D1B6171B-5221-4AAF-9EDF-3A670D8C9C92.gif">
+    <h2>Be mine forever?</h2>
+    <div class="options">
+      <button class="good" id="p4yes" onclick="dance()">Yes 💍</button>
+      <button id="p4no" onclick="runAway(this,'p4img','https://i.postimg.cc/3xQL1WY9/A84B42AC-4AEC-456A-B234-D2A23A507039.gif','p4yes')">Think again</button>
+    </div>
+    <div class="micro">say yes already 😭</div>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <div class="card">
+    <img src="https://i.postimg.cc/brCZJZLN/BF7371F0-D97E-49C9-9169-8C390DF129AB.gif">
+    <h2>Forever starts here ❤️</h2>
+    <div class="options">
+      <button class="good" onclick="nextPage()">Yes, forever</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6 : 3 IMAGES -->
+<div class="page">
+  <div class="card">
+    <h2>My Manifestation ✨</h2>
+    <div class="options">
+      <img src="https://i.postimg.cc/L4t7Wr8t/IMG-4411.jpg" style="width:30%;border-radius:12px;cursor:pointer" onclick="openModal(1)">
+      <img src="https://i.postimg.cc/ZRRtmHsY/IMG-4416.jpg" style="width:30%;border-radius:12px;cursor:pointer" onclick="openModal(2)">
+      <img src="https://i.postimg.cc/d3DDX8Kc/IMG-4417.jpg" style="width:30%;border-radius:12px;cursor:pointer" onclick="openModal(3)">
+    </div>
+    <div class="center-btn">
+      <button class="good" onclick="nextPage()">See my message →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 7 : ENVELOPE -->
+<div class="page">
+  <div class="card">
+    <img src="https://i.postimg.cc/0jQNL8xM/IMG-4410.jpg">
+    <div class="text-scroll">
+      <p>
+Tum or tumhre bate tumhra lehza or tumhri ankhe mujhe tum mai sab piyara lagt hai.
+Tere sath hun jab se mai. Bas tu hi ek apna or ye sara jha mai Paraya lagta hai.
+<br><br>
+Thak gya hu is duniya k bhag daud se. Ek tere hi kandhe ka sahara accha lagta hai.
+Izhare mohabbat kese kehte mujhe nhi pata per sirf tumhare hi cehra meri ankho me
+acha lagta hai, pyara lagta hai.
+<br><br>
+Happy Propose Day ❤️
+      </p>
+    </div>
+    <div class="center-btn">
+      <button class="good" onclick="nextPage()">Yes, I’ll say YES ❤️</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="page">
+  <div class="card">
+    <img src="https://i.postimg.cc/RVLKHTVV/IMG-4411.jpg">
+    <h2>Very Soon…</h2>
+    <div class="center-btn">
+      <button class="good" onclick="nextPage()">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 9 -->
+<div class="page">
+  <div class="card">
+    <img src="https://i.postimg.cc/90JXWzCM/IMG-4422.jpg">
+    <h2>Thank you</h2>
+    <h1>MY<br>Khushi 🤭</h1>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="card">
+    <span onclick="closeModal()" style="float:right;cursor:pointer;font-size:20px;">✕</span>
+    <img id="modalImg">
+    <div class="text-scroll">
+      <p id="modalText"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+let page=0;
+const pages=document.querySelectorAll('.page');
+function show(){
+  pages.forEach(p=>p.classList.remove('active'));
+  pages[page].classList.add('active');
+  document.querySelector('.back').style.display=page>0?'flex':'none';
+}
+function nextPage(){page++;show();}
+function prevPage(){page--;show();}
+function runAway(btn,img,newImg,yesId){
+  document.getElementById(img).src=newImg;
+  btn.classList.add('run');
+  document.getElementById(yesId).classList.add('big');
+  btn.style.left=Math.random()*150+'px';
+  btn.style.top=Math.random()*80+'px';
+}
+function dance(){
+  document.getElementById('p4img').src='https://i.postimg.cc/Ghv0dW2h/E52FC37A-B6C0-4E25-8F73-4CFF39FD824F.gif';
+  setTimeout(nextPage,1200);
+}
+function openModal(n){
+  const text={
+    1:`Looking at this, all I can think about is how lucky I am to have found my 'once in a lifetime' in you...`,
+    2:`I want you to be my life-long person, the one whose hand I hold through every season of life...`,
+    3:`My love, when I look at this picture, I don’t just see moments frozen in time...`
+  };
+  modal.style.display="flex";
+  modalImg.src=document.querySelectorAll('.page')[5].querySelectorAll('img')[n-1].src;
+  modalText.innerText=text[n];
+}
+function closeModal(){modal.style.display="none";}
+</script>
+
+</body>
+</html>
